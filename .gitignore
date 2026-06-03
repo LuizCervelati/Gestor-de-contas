@@ -1,0 +1,18 @@
+# Configuração com credenciais
+.env
+config/config.php
+config/conectabanco.php
+
+# Uploads e dados
+fotos/
+banco/*.sql
+
+# Ferramentas de diagnóstico
+teste-conexao/
+
+# IDE e SO
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

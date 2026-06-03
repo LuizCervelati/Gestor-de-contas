@@ -1,0 +1,950 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    background-color: #007bff;
+    color: white;
+    padding: 8px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+/* Sidebar */
+aside {
+    background-color: #343a40;
+    width: 50px; /* Largura inicial */
+    padding: 15px 0;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    color: white;
+    height: 100vh;
+    position: fixed;
+    overflow-y: auto;
+    transition: width 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+aside:hover {
+    width: 200px; /* Largura ao passar o mouse */
+}
+
+
+
+aside nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; /* Ocupa o espaço disponível */
+}
+
+aside nav ul li {
+    margin: 10px 0;
+    white-space: nowrap; /* Impede quebra de linha no texto */
+    overflow: hidden; /* Esconde texto em excesso */
+}
+
+aside nav ul li a {
+    text-decoration: none;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-radius: 5px;
+    padding-left: 20px; /* Adiciona espaço para ícone ou visual */
+    transition: padding-left 0.3s ease;
+}
+
+aside nav ul li a i {
+    margin-right: 10px; /* Espaço entre ícone e texto */
+}
+
+aside:hover nav ul li a {
+    padding-left: 20px; /* Espaço normal ao passar o mouse */
+}
+
+aside:hover nav ul li a span {
+    display: inline; /* Mostra texto ao passar o mouse */
+}
+
+aside nav ul li a span {
+    display: none; /* Esconde texto quando o menu está colapsado */
+}
+
+aside:hover + main {
+    margin-left: 220px; /* Largura do aside ao passar o mouse + margem */
+}
+
+/* Main content */
+main {
+    flex: 1;
+    padding: 20px;
+    margin-left: 70px; /* Largura inicial do aside + margem */
+    transition: margin-left 0.3s ease;
+}
+
+.dashboard {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.card {
+    background-color: #f1f1f1;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+    width: 22%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    color: white;
+    font-size: 1.2em;
+}
+
+.card.blue {
+    background-color: #007bff;
+}
+
+.card.green {
+    background-color: #28a745;
+}
+
+.card.yellow {
+    background-color: #ffc107;
+}
+
+.card.red {
+    background-color: #dc3545;
+}
+
+.contracts table,
+.user-list table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.contracts table, .contracts th, .contracts td,
+.user-list table, .user-list th, .user-list td {
+    border: 1px solid #ddd;
+}
+
+.contracts th, .contracts td,
+.user-list th, .user-list td {
+    padding: 10px;
+    text-align: left;
+}
+
+.form-section {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.form-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+button, .button {
+    background-color: #007bff;
+    display: inline-block;
+    padding: 5px 10px; /* Menor para acomodar os dois botões lado a lado */
+    font-size: 0.9em; /* Menor para acomodar os dois botões lado a lado */
+    color: rgb(255, 255, 255);
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+.button-edit {
+    background-color: #28a745; /* Verde para o botão de editar */
+    margin-right: 5px; /* Espaço entre os botões */
+}
+
+.button-edit:hover {
+    background-color: #218838;
+}
+
+.button-delete {
+    background-color: #dc3545; /* Vermelho para o botão de excluir */
+}
+
+.button-delete:hover {
+    background-color: #c82333;
+}
+
+.button-fixed, .button-add {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    text-align: center;
+    display: block; /* Certifique-se de que o botão seja exibido como um bloco */
+    margin: 20px 0; /* Adicione margem para espaçamento */
+}
+
+.button-fixed:hover, .button-add:hover {
+    background-color: #0056b3;
+}
+
+#message-box {
+    display: none;
+    padding: 10px;
+    background-color: #007bff;
+    color: rgb(15, 10, 10);
+    position: fixed;
+    bottom: 40px; /* Acima do footer */
+    right: 20px;
+    border-radius: 5px;
+    z-index: 1000; /* Certifique-se de que a mensagem está acima de outros elementos */
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 300px;
+    text-align: center;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Estilos para a página de login */
+body.login-page {
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f4f4f4;
+}
+
+.login-container {
+    display: flex;
+    width: 80%;
+    max-width: 1200px;
+    background-color: #ffffff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.login-left,
+.login-right {
+    width: 50%;
+    padding: 40px;
+}
+
+.login-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #ffffff;
+    overflow-y: auto;
+    max-height: 100vh;
+}
+
+.login-left h2 {
+    margin-bottom: 20px;
+    font-size: 2em;
+    color: #333;
+}
+
+.login-left .form-group {
+    margin-bottom: 20px;
+}
+
+.login-left .form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.login-left .form-group input[type="email"],
+.login-left .form-group input[type="password"],
+.login-left .form-group input[type="text"],
+.login-left .form-group input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.login-left .form-group input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+.login-left .form-group .esqueci-senha {
+    float: right;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.login-left .form-group .esqueci-senha:hover {
+    text-decoration: underline;
+}
+
+/* css botao login */  
+.login-left button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.login-left button:hover {
+    background-color: #0056b3;
+}
+
+.login-left .cadastro-texto {
+    margin-top: 20px;
+    text-align: center;
+    color: #333;
+}
+
+.login-left .cadastro-texto a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.login-left .cadastro-texto a:hover {
+    text-decoration: underline;
+}
+
+.login-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #007bff;
+    color: #ffffff;
+    text-align: center;
+}
+
+.login-right .imagem-container {
+    max-width: 80%;
+}
+
+.login-right .imagem-container img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.login-right .imagem-container p {
+    font-size: 1.2em;
+}
+
+.titulo-login {
+    color: green;
+    background-color: white;
+    
+}
+
+/* Codigo do Imput-Buscar */
+
+#divBusca{
+    background-color:#E0EEEE;
+    border:solid 2px #5F9EA0;
+    border-radius:10px;
+    width:300px;
+    height:32px;
+  }
+  
+  #txtBusca{
+    float:left;
+    background-color:transparent;
+    padding-left:5px;
+    font-size:18px;
+    border:none;
+    height:32px;
+    width:191px;
+  }
+  
+  #btnBusca{
+    border:none;
+    float:left;
+    height:32px;
+    border-radius:0 7px 7px 0;
+    width:70px;
+    font-weight:bold;
+    background:#5F9EA0;
+  }
+  
+  #divBusca img{
+    float:left;
+  }
+
+  .divBusca {
+    align-items: center;
+  }
+
+/* Codigo SUBMENU's */
+
+
+/* Esconde os submenus por padrão */
+.submenu-contas,
+.submenu-3 {
+    display: none;
+}
+
+/* Mostra o submenu-contas quando a li.submenu é clicada */
+.submenu-contas.visible {
+    display: block;
+}
+
+/* Mostra o submenu-3 quando a li.submenu-2 é clicada */
+.submenu-3.visible {
+    display: block;
+}
+
+
+/* SETORES.PHP - STYLE */
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+}
+
+#setorForm {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#setorName {
+    padding: 5px;
+    margin-right: 10px;
+}
+
+#saveSetor {
+    padding: 5px 10px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+#saveSetor:hover {
+    background-color: #0056b3;
+}
+
+/* paginação */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .pagination a, .pagination span {
+            display: inline-block;
+            margin: 0 5px;
+            padding: 8px 16px;
+            text-decoration: none;
+            color: #007bff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .pagination a:hover {
+            background-color: #f1f1f1;
+        }
+        .pagination a.active {
+            background-color: #007bff;
+            color: white;
+            border: 1px solid #007bff;
+        }
+        .page-search {
+            margin-top: 20px;
+            text-align: right;
+        }
+        .page-search input[type="number"] {
+            width: 50px;
+            padding: 5px;
+            margin-right: 10px;
+        }
+        .page-search button {
+            padding: 5px 10px;
+        }
+
+
+/* Estilo geral para o formulário de filtros */
+.filtro-todas-contas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f0f8ff; /* Azul claro*/
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+form label {
+    flex: 1 1 10%;
+    margin: 5px 0;
+    color: #004080; /* Azul escuro */
+    font-weight: bold;
+}
+
+form input, form button {
+    flex: 1 1 18%;
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #004080; /* Azul escuro */
+    border-radius: 5px;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #002a5e; /* Azul mais escuro */
+}
+
+form button {
+    background-color: #004080; /* Azul escuro */
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #002a5e; /* Azul ainda mais escuro */
+}
+
+/* Estilo para os rótulos dos formulários */
+form label {
+    flex: 1 1 100%;
+    margin-top: 10px;
+}
+
+/* Para dispositivos menores, ajusta a largura */
+@media (max-width: 768px) {
+    form label, form input, form button {
+        flex: 1 1 45%;
+    }
+}
+
+@media (max-width: 480px) {
+    form label, form input, form button {
+        flex: 1 1 100%;
+    }
+}
+
+.highlight {
+    background-color: #5ea5e2; /* Azul claro como destaque */
+}
+
+.erro-login {
+    background-color: #ffe0e0;
+    color: #b30000;
+    border: 1px solid #ff4d4d;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+/* Log */
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.table-log {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+}
+.status-icon {
+    font-size: 1.2rem;
+}
+.status-success {
+    color: rgb(0, 247, 0);
+}
+.status-error {
+    color: rgb(255, 0, 0);
+}
+.filter-bar {
+    margin-bottom: 20px;
+}
+
+
+/* Select do cadastro.php */
+select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* lgpd */
+.lgpd {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.4;
+}
+/*perfil de usuario v*/
+main {
+    margin-left: 110px;
+    padding: 20px;
+}
+header {
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 22px;
+}
+.perfil-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.perfil-img {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+}
+input[type="file"] {
+    display: none;
+}
+.lgpd {
+    font-size: 12px;
+    margin-top: 20px;
+    color: #666;
+}
+.password-info {
+    font-size: 12px;
+    color: #888;
+    margin-top: 5px;
+}
+.is-invalid {
+    border-color: #dc3545 !important;
+}
+
+/* dropdown sandwich menu*/
+
+/* Container principal */
+body {
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+.notificacao-senha-container {
+    max-width: 600px;
+    margin: 50px auto;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.notificacao-senha-titulo {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.notificacao-senha-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.notificacao-senha-form label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.notificacao-senha-input {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: #f8f9fa;
+}
+
+.notificacao-senha-input:focus {
+    border-color: #007bff;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.notificacao-senha-botao {
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.notificacao-senha-botao:hover {
+    background-color: #0056b3;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.notificacao-senha-botao {
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    width: 100%;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.notificacao-senha-botao:hover {
+    background-color: #0056b3;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.notificacoes-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        table th {
+            background-color: #f4f6f9;
+        }
+
+        .btn-resolver {
+            background-color: #007bff;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-resolver:hover {
+            background-color: #0056b3;
+        }
+
+        .status-pendente {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .status-resolvida {
+            color: green;
+            font-weight: bold;
+        }
+
+
+/*notificação adm*/
+.notificacoes-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        table th {
+            background-color: #f4f6f9;
+        }
+
+        .btn-resolver {
+            background-color: #007bff;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-resolver:hover {
+            background-color: #0056b3;
+        }
+
+        .status-pendente {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .status-resolvida {
+            color: green;
+            font-weight: bold;
+        }
+
+/* aq */
+.badge {
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:0.75rem;
+  font-weight:600;
+}
+
+.prazo-ok {
+  background:#dcfce7;
+  color:#166534;
+}
+
+.prazo-hoje {
+  background:#fef9c3;
+  color:#854d0e;
+}
+
+.prazo-estourado {
+  background:#fee2e2;
+  color:#b91c1c;
+}
+
+/* Badge de situação – padrão geral */
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* Verde – contas dentro do prazo */
+.status-badge.status-vigente {
+    background-color: #28a745;
+    color: #fff;
+}
+
+/* Amarelo – contas atrasadas (dentro do limite) */
+.status-badge.status-atrasada {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+/* Vermelho – prazo estourado */
+.status-badge.status-estourada {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+/* Cor neutra caso venha algo inesperado */
+.status-badge.status-desconhecida {
+    background-color: #6c757d;
+    color: #fff;
+}
