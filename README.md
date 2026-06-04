@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="img/logo.png" alt="Gestor de Contas Logo" width="180"/>
+<img src="" alt="Gestor de Contas Logo" width="180"/>
 
 # Gestor de Contas
 
