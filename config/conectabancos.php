@@ -1,11 +1,11 @@
 <?php
 
 // Configurações de conexão com o Oracle
-$oracleHost = 'prd0718.db0718.mv0718vcn.oraclevcn.com';
-$oraclePort = '1521';
-$oracleService = 'prd0718';
-$oracleUsername = 'acessoprd';
-$oraclePassword = 'peps4m';
+$oracleHost = 'COLOQUE SUA CONEXAO';
+$oraclePort = '';
+$oracleService = '';
+$oracleUsername = '';
+$oraclePassword = '';
 
 try {
     // Conexão com o Oracle usando PDO
