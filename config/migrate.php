@@ -1,11 +1,11 @@
 <?php
 
 // Configurações de conexão com o Oracle
-$oracleHost = 'dbprd2.0718.cloudmv.com.br';
-$oraclePort = '1521';
-$oracleService = 'prd0718.db0718.mv0718vcn.oraclevcn.com';
-$oracleUsername = 'acessoprd';
-$oraclePassword = 'peps4m';
+$oracleHost = '';
+$oraclePort = '';
+$oracleService = '';
+$oracleUsername = '';
+$oraclePassword = '';
 
 // Configurações de conexão com o MySQL
 $mysqlHost = 'localhost';
